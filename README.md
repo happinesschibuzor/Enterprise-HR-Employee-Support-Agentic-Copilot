@@ -246,4 +246,6 @@ No measured accuracy, time savings, or business impact is claimed by this demo. 
 
 ## License and data
 
-No license is specified in this repository. Confirm licensing and data-use terms before redistributing the project or using any organization-specific documents.
+This project is licensed under the Apache License 2.0. See [LICENSE](LICENSE) for the full text. Copyright 2026 Enterprise HR Employee Support Copilot contributors.
+
+The license applies to this project's code and documentation; third-party dependencies and user-provided or organization-specific documents may have separate terms. Confirm you have the necessary rights before using or redistributing those materials.
