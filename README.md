@@ -100,6 +100,23 @@ python run.py
 
 Open [http://127.0.0.1:8000](http://127.0.0.1:8000). FastAPI's interactive API documentation is available at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs), and the health endpoint is [http://127.0.0.1:8000/api/health](http://127.0.0.1:8000/api/health).
 
+## Docker
+
+Create `.env` as described in [Configuration](#configuration), then build and start the service from the repository root:
+
+```bash
+docker compose up --build -d
+```
+
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000) on the host. View logs and stop the service with:
+
+```bash
+docker compose logs -f app
+docker compose down
+```
+
+The Compose service reads `.env`, publishes port 8000, and persists the audit database and uploaded files in named volumes. `docker compose down` preserves those volumes; `docker compose down -v` removes them and their data. The image runs Uvicorn as a non-root user and binds to `0.0.0.0` inside the container. The sample knowledge base is stored separately at `/app/sample_kb`, so the audit volume does not hide it. Index the sample documents with `docker compose exec app python ingest_sample_kb.py`. The service health check calls `/api/health`. `.dockerignore` excludes environment files, local databases, uploads, virtual environments, and unrelated demo assets from the build context.
+
 ## Configuration
 
 Settings are loaded from `.env` by Pydantic Settings. The development entry point also loads `.env` before starting the server.
